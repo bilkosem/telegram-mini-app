@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Input Form</title>
+    <!-- Essential Telegram Web App Script -->
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        body { font-family: sans-serif; background: var(--tg-theme-bg-color, #fff); color: var(--tg-theme-text-color, #000); padding: 20px; }
+        .form-group { margin-bottom: 15px; display: flex; flex-direction: column; }
+        input { padding: 10px; margin-top: 5px; border: 1px solid #ccc; border-radius: 4px; }
+        button { padding: 12px; background: var(--tg-theme-button-color, #248b65); color: var(--tg-theme-button-text-color, #fff); border: none; border-radius: 4px; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <h3>Submit Configuration Data</h3>
+    <div class="form-group">
+        <label for="data1">Data 1 (Number):</label>
+        <input type="number" id="data1" value="123">
+    </div>
+    <div class="form-group">
+        <label for="data2">Data 2 (Text):</label>
+        <input type="text" id="data2" value="abc">
+    </div>
+    <button onclick="sendDataToBot()">Submit Data</button>
+
+    <script>
+        // Initialize the Telegram WebApp SDK
+        const tg = window.Telegram.WebApp;
+        tg.ready(); // Alerts Telegram that the app is fully loaded
+
+        function sendDataToBot() {
+            const d1 = document.getElementById('data1').value;
+            const d2 = document.getElementById('data2').value;
+
+            // Construct the exact payload you need
+            const payload = {
+                data1: parseInt(d1, 10),
+                data2: d2
+            };
+
+            // Send payload back to the bot as a stringified JSON object
+            tg.sendData(JSON.stringify(payload));
+            
+            // Automatically close the Mini App window after sending
+            tg.close();
+        }
+    </script>
+</body>
+</html>
