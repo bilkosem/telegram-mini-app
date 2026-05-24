@@ -3,48 +3,195 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Simple Input Form</title>
-    <!-- Essential Telegram Web App Script -->
+    <title>Configuration Panel</title>
+    <!-- Essential Telegram Web App SDK Script -->
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <style>
-        body { font-family: sans-serif; background: var(--tg-theme-bg-color, #fff); color: var(--tg-theme-text-color, #000); padding: 20px; }
-        .form-group { margin-bottom: 15px; display: flex; flex-direction: column; }
-        input { padding: 10px; margin-top: 5px; border: 1px solid #ccc; border-radius: 4px; }
-        button { padding: 12px; background: var(--tg-theme-button-color, #248b65); color: var(--tg-theme-button-text-color, #fff); border: none; border-radius: 4px; cursor: pointer; }
+        /* CSS Variables hook directly into Telegram's native styling settings */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--tg-theme-bg-color, #ffffff);
+            color: var(--tg-theme-text-color, #222222);
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        h3 {
+            margin-top: 0;
+            color: var(--tg-theme-text-color, #222222);
+            border-bottom: 1px solid var(--tg-theme-hint-color, #ccc);
+            padding-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: var(--tg-theme-text-color, #444444);
+        }
+
+        /* Standardized input boxes that automatically mirror light/dark mode */
+        input[type="text"],
+        input[type="number"],
+        input[type="date"],
+        select {
+            padding: 12px;
+            font-size: 16px;
+            border: 1px solid var(--tg-theme-hint-color, #cccccc);
+            border-radius: 8px;
+            background-color: var(--tg-theme-secondary-bg-color, #f5f5f5);
+            color: var(--tg-theme-text-color, #000000);
+            outline: none;
+            box-sizing: border-box;
+            width: 100%;
+        }
+
+        input:focus, select:focus {
+            border-color: var(--tg-theme-button-color, #248b65);
+        }
+
+        /* Inline alignment style layout wrapper for toggle checks */
+        .checkbox-group {
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+            background-color: var(--tg-theme-secondary-bg-color, #f5f5f5);
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid var(--tg-theme-hint-color, #cccccc);
+        }
+
+        .checkbox-group label {
+            margin-bottom: 0;
+        }
+
+        input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            accent-color: var(--tg-theme-button-color, #248b65);
+        }
+
+        input[type="range"] {
+            accent-color: var(--tg-theme-button-color, #248b65);
+            width: 100%;
+            margin-top: 8px;
+        }
+
+        .slider-value {
+            font-size: 12px;
+            color: var(--tg-theme-hint-color, #888888);
+            margin-top: 4px;
+            text-align: right;
+        }
+
+        /* Action button utilizing local Telegram themes */
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            font-size: 16px;
+            font-weight: bold;
+            background-color: var(--tg-theme-button-color, #248b65);
+            color: var(--tg-theme-button-text-color, #ffffff);
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 10px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .submit-btn:active {
+            opacity: 0.85;
+        }
     </style>
 </head>
 <body>
 
-    <h3>Submit Configuration Data</h3>
+    <h3>Configuration Settings</h3>
+
+    <!-- 1. Textbox Input -->
     <div class="form-group">
-        <label for="data1">Data 1 (Number):</label>
-        <input type="number" id="data1" value="123">
+        <label for="text_input">Profile Name (Text)</label>
+        <input type="text" id="text_input" placeholder="Enter configuration name..." value="Default_Bot_Config">
     </div>
+
+    <!-- 2. Integer Dropdown Selector -->
     <div class="form-group">
-        <label for="data2">Data 2 (Text):</label>
-        <input type="text" id="data2" value="abc">
+        <label for="integer_dropdown">Maximum Retries (Integer Dropdown)</label>
+        <select id="integer_dropdown">
+            <option value="1">1 Attempt</option>
+            <option value="3" selected>3 Attempts</option>
+            <option value="5">5 Attempts</option>
+            <option value="10">10 Attempts</option>
+        </select>
     </div>
-    <button onclick="sendDataToBot()">Submit Data</button>
+
+    <!-- 3. Float / Decimal Number Input -->
+    <div class="form-group">
+        <label for="float_input">Risk Multiplier (Float)</label>
+        <input type="number" id="float_input" step="0.01" placeholder="0.00" value="1.25">
+    </div>
+
+    <!-- 4. Date Picker Widget -->
+    <div class="form-group">
+        <label for="date_input">Activation Target Date</label>
+        <input type="date" id="date_input">
+    </div>
+
+    <!-- 5. Numeric Slider Range -->
+    <div class="form-group">
+        <label for="slider_input">Intensity Level (Slider)</label>
+        <input type="range" id="slider_input" min="0" max="100" value="75" oninput="updateSliderDisplay(this.value)">
+        <div class="slider-value">Current Value: <span id="slider_val_label">75</span>%</div>
+    </div>
+
+    <!-- 6. Toggle Checkbox -->
+    <div class="form-group checkbox-group">
+        <label for="checkbox_toggle">Enable Live Automation</label>
+        <input type="checkbox" id="checkbox_toggle" checked>
+    </div>
+
+    <!-- Submission Trigger -->
+    <button class="submit-btn" onclick="submitDataToTelegram()">Apply Changes</button>
 
     <script>
-        // Initialize the Telegram WebApp SDK
+        // Initialize the Telegram SDK interface properties
         const tg = window.Telegram.WebApp;
-        tg.ready(); // Alerts Telegram that the app is fully loaded
+        tg.ready();
+        tg.expand(); // Requests Telegram to stretch the panel to maximum height full-screen
 
-        function sendDataToBot() {
-            const d1 = document.getElementById('data1').value;
-            const d2 = document.getElementById('data2').value;
+        // Set default date input field to today's current calendar timestamp
+        document.getElementById('date_input').value = new Date().toISOString().split('T')[0];
 
-            // Construct the exact payload you need
-            const payload = {
-                data1: parseInt(d1, 10),
-                data2: d2
+        // Keeps track of interactive slider state adjustments dynamically
+        function updateSliderDisplay(val) {
+            document.getElementById('slider_val_label').innerText = val;
+        }
+
+        function submitDataToTelegram() {
+            // Bundle form field values while explicitly preserving data type integrity
+            const datasetPayload = {
+                config_name: document.getElementById('text_input').value,
+                max_retries: parseInt(document.getElementById('integer_dropdown').value, 10),
+                risk_multiplier: parseFloat(document.getElementById('float_input').value),
+                target_date: document.getElementById('date_input').value,
+                intensity: parseInt(document.getElementById('slider_input').value, 10),
+                is_active: document.getElementById('checkbox_toggle').checked
             };
 
-            // Send payload back to the bot as a stringified JSON object
-            tg.sendData(JSON.stringify(payload));
+            // Package the final structured object map straight into a clear JSON string
+            const jsonStringData = JSON.stringify(datasetPayload);
+
+            // Transmit the string block to the python service listener pipeline
+            tg.sendData(jsonStringData);
             
-            // Automatically close the Mini App window after sending
+            // Shut the client pane view
             tg.close();
         }
     </script>
